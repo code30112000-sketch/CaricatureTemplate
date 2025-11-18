@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caricature Resize Template</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Caricature Resize Template</h1>
+            <p class="subtitle">Upload template and guest photo to create custom caricatures</p>
+            <!-- Server status removed from here -->
+        </header>
+        
+        <!-- Section 1: Template Settings -->
+        <section class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-cog"></i> Template Settings</h2>
+                <div class="step-number">1</div>
+            </div>
+            <div class="form-group">
+                <label for="template-toggle">Use Template Overlay / Framing</label>
+                <div class="toggle-container">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="template-toggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-text">Enabled</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="template-upload">Template PNG Upload</label>
+                <div class="file-upload">
+                    <input type="file" id="template-upload" accept=".png">
+                    <label for="template-upload" class="file-label">
+                        <i class="fas fa-upload"></i> Choose Template
+                    </label>
+                    <span class="file-status">
+                        <i class="far fa-file"></i> No file selected
+                    </span>
+                </div>
+                <div class="file-note">Must be a PNG (for transparent areas).</div>
+            </div>
+        </section>
+        
+        <!-- Section 2: Image Dimensions -->
+        <section class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-crop-alt"></i> Image Dimensions (Template Blank Space)</h2>
+                <div class="step-number">2</div>
+            </div>
+            <div class="dimensions-grid">
+                <div class="dimension-input">
+                    <label for="image-width">Image Width (px)</label>
+                    <input type="number" id="image-width" value="1000" min="1">
+                </div>
+                <div class="dimension-input">
+                    <label for="x-position">X Position (px)</label>
+                    <input type="number" id="x-position" value="100" min="0">
+                </div>
+                <div class="dimension-input">
+                    <label for="image-height">Image Height (px)</label>
+                    <input type="number" id="image-height" value="1000" min="1">
+                </div>
+                <div class="dimension-input">
+                    <label for="y-position">Y Position (px)</label>
+                    <input type="number" id="y-position" value="50" min="0">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: Guest Image Upload & Generation -->
+        <section class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-user-circle"></i> Guest Image Upload & Generation</h2>
+                <div class="step-number">3</div>
+            </div>
+            <div class="form-group">
+                <label for="guest-photo">Upload the guest's photo. It will be resized and placed automatically into the defined area.</label>
+                <div class="file-upload">
+                    <input type="file" id="guest-photo" accept=".jpg,.jpeg,.png">
+                    <label for="guest-photo" class="file-label">
+                        <i class="fas fa-camera"></i> Upload Guest Photo
+                    </label>
+                    <span class="file-status">
+                        <i class="far fa-image"></i> No photo selected (JPG/PNG)
+                    </span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="upload-progress"></div>
+                </div>
+            </div>
+            <div class="button-group">
+                <button id="generate-btn" class="btn primary">
+                    <i class="fas fa-magic"></i> Upload required files to generate
+                </button>
+                <button id="clear-btn" class="btn secondary">
+                    <i class="fas fa-trash"></i> Clear Caricature
+                </button>
+            </div>
+        </section>
+        
+        <!-- Section 4: Final Output Preview -->
+        <section class="section">
+            <div class="section-header">
+                <h2><i class="fas fa-eye"></i> Final Output Preview</h2>
+                <div class="step-number">4</div>
+            </div>
+            <div class="preview-container">
+                <div class="preview-placeholder" id="preview-placeholder">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Upload template and image to see preview.</p>
+                </div>
+                
+                <div class="canvas-container" id="canvas-container">
+                    <canvas id="preview-canvas"></canvas>
+                    <div class="loading-overlay" id="loading-overlay">
+                        <div class="loading-spinner"></div>
+                        <p>Generating your caricature...</p>
+                    </div>
+                </div>
+                
+                <div class="generated-image-info" id="generated-image-info" style="display: none;">
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Template:</strong> <span id="info-template">-</span></p>
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Photo:</strong> <span id="info-photo">-</span></p>
+                    <p style="font-size: 0.9rem; margin-bottom: 8px;"><strong>Dimensions:</strong> <span id="info-dimensions">-</span></p>
+                    <p style="font-size: 0.9rem;"><strong>Position:</strong> <span id="info-position">-</span></p>
+                </div>
+                
+                <div class="button-group">
+                    <button id="download-btn" class="btn primary">
+                        <i class="fas fa-download"></i> Download Final Image
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
